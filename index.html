@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5efe4">
+  <title>cattowriter 🐱</title>
+  <meta name="description" content="LBH fan Sydney 🇦🇺 | rubeurs | แฟนคลับ อีบยองฮอน อีจองแจ | Writer: cattowriter">
+  <meta property="og:title" content="cattowriter 🐱">
+  <meta property="og:description" content="LBH fan Sydney 🇦🇺 | rubeurs | แฟนคลับ อีบยองฮอน อีจองแจ">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #f5efe4;
+      --bg2:          #ede5d6;
+      --surface:      rgba(255,255,255,0.7);
+      --surface-hover:rgba(255,255,255,0.92);
+      --border:       rgba(160,130,90,0.18);
+      --border-hover: rgba(139,106,62,0.38);
+      --text:         #3a2e22;
+      --text-muted:   #8a7560;
+      --accent:       #8b6a3e;
+      --accent-light: #c4a87c;
+      --accent-glow:  rgba(139,106,62,0.12);
+      --font-head:    'Cormorant Garamond', serif;
+      --font:         'Lato', 'Noto Sans Thai', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Warm paper texture bg */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(196,168,124,0.25) 0%, transparent 55%),
+        radial-gradient(ellipse at 90% 90%, rgba(160,130,90,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(245,239,228,0) 0%, rgba(237,229,214,0.4) 100%);
+      pointer-events: none;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    /* Avatar */
+    .avatar-wrap {
+      margin-bottom: 16px;
+    }
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 24px rgba(139,106,62,0.18), 0 1px 4px rgba(139,106,62,0.1);
+      background: var(--bg2);
+      display: inline-block;
+      overflow: hidden;
+      object-fit: cover;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    /* Name */
+    .username {
+      font-family: var(--font-head);
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+
+    /* Bio */
+    .bio {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+      margin-bottom: 24px;
+      padding: 0 8px;
+      font-family: var(--font);
+    }
+    .bio .tag {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 auto 24px;
+      width: 80%;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .divider-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-light);
+    }
+
+    /* Links */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 24px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.87rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 1px 4px rgba(139,106,62,0.06);
+    }
+    .link-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(139,106,62,0.12);
+    }
+
+    .link-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+    .link-text {
+      flex: 1;
+      text-align: left;
+    }
+    .link-title {
+      display: block;
+      font-weight: 600;
+      font-size: 0.87rem;
+      color: var(--text);
+    }
+    .link-sub {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .link-arrow {
+      color: var(--accent-light);
+      font-size: 0.8rem;
+    }
+
+    /* Icon colors */
+    .icon-readawrite { background: rgba(139,106,62,0.1); color: var(--accent); }
+    .icon-x         { background: rgba(30,30,30,0.07);  color: #333; }
+    .icon-tiktok    { background: rgba(0,0,0,0.06);      color: #111; }
+    .icon-ig        { background: rgba(225,48,108,0.09); color: #c13584; }
+    .icon-fb        { background: rgba(24,119,242,0.1);  color: #1877f2; }
+
+    /* Featured LBH project */
+    .featured {
+      background: linear-gradient(135deg, rgba(139,106,62,0.08) 0%, rgba(196,168,124,0.05) 100%);
+      border: 1px solid rgba(139,106,62,0.22);
+      border-radius: 16px;
+      padding: 15px 18px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 9px;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .featured:hover {
+      border-color: rgba(139,106,62,0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(139,106,62,0.1);
+    }
+    .featured-badge {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(139,106,62,0.1);
+      padding: 3px 8px;
+      border-radius: 50px;
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+    .featured-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+      font-family: var(--font-head);
+      letter-spacing: 0.02em;
+    }
+    .featured-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .featured-emoji {
+      font-size: 1.9rem;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .footer {
+      font-size: 0.68rem;
+      color: rgba(138,117,96,0.45);
+      letter-spacing: 0.08em;
+      margin-top: 8px;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .card > * {
+      animation: fadeUp 0.5s ease both;
+    }
+    .avatar-wrap  { animation-delay: 0.05s; }
+    .username     { animation-delay: 0.1s; }
+    .bio          { animation-delay: 0.15s; }
+    .divider      { animation-delay: 0.18s; }
+    .featured     { animation-delay: 0.22s; }
+    .links        { animation-delay: 0.26s; }
+    .footer       { animation-delay: 0.32s; }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <div class="avatar-wrap">
+      <div class="avatar">
+        <img src="profile.jpeg" alt="cattowriter" onerror="this.parentElement.innerHTML='🐱'">
+      </div>
+    </div>
+
+    <h1 class="username">cattowriter 🐱</h1>
+
+    <p class="bio">
+      LBH fan Sydney 🇦🇺 | rubeurs<br>
+      แฟนคลับ อีบยองฮอน อีจองแจ 🦑🎮<br>
+      ฟิคหนึ่งท้าย ReadAWrite รู้กันแค่นี้ | inhun<br>
+      <span class="tag">#หนึ่งท้าย #inhun</span>
+    </p>
+
+    <div class="divider"></div>
+
+    <!-- Featured project -->
+    <a class="featured" href="https://cattowriter.com/LBH_global_project/" target="_blank" rel="noopener noreferrer">
+      <div class="featured-emoji">🌍</div>
+      <div>
+        <span class="featured-badge">✨ Active Project</span>
+        <div class="featured-title">LBH Global Fan Project</div>
+        <div class="featured-sub">ส่งข้อความให้อีบยองฮอน — Fanbook Global Edition</div>
+      </div>
+    </a>
+
+    <!-- Links -->
+    <div class="links">
+      <a class="link-btn" href="https://cattowriter.readawrite.com" target="_blank" rel="noopener noreferrer">
+        <div class="link-icon icon-readawrite">✍️</div>
+        <div class="link-text">
+          <span class="link-title">ReadAWrite</span>
+          <span class="link-sub">cattowriter.readawrite.com</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a class="link-btn" href="https://x.com/cattowriter" target="_blank" rel="noopener noreferrer">
+        <div class="link-icon icon-x">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </div>
+        <div class="link-text">
+          <span class="link-title">X (Twitter)</span>
+          <span class="link-sub">@cattowriter</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a class="link-btn" href="https://www.tiktok.com/@cattowriter" target="_blank" rel="noopener noreferrer">
+        <div class="link-icon icon-tiktok">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.74a4.85 4.85 0 0 1-1.01-.05z"/></svg>
+        </div>
+        <div class="link-text">
+          <span class="link-title">TikTok</span>
+          <span class="link-sub">@cattowriter</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a class="link-btn" href="https://www.instagram.com/cattowriter" target="_blank" rel="noopener noreferrer">
+        <div class="link-icon icon-ig">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="link-text">
+          <span class="link-title">Instagram</span>
+          <span class="link-sub">@cattowriter</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a class="link-btn" href="https://www.facebook.com/profile.php?id=61578020735150" target="_blank" rel="noopener noreferrer">
+        <div class="link-icon icon-fb">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </div>
+        <div class="link-text">
+          <span class="link-title">Facebook</span>
+          <span class="link-sub">cattowriter</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+    </div>
+
+    <p class="footer">cattowriter.com</p>
+
+  </div>
+</body>
+</html>
